@@ -1,6 +1,14 @@
+import { useEffect } from "react";
 import { Image, Text, View } from "react-native";
 
-export default function Splash() {
+export default function Splash({ navigation }) {
+  useEffect(() => {
+    const timer  = setTimeout(() => {
+      // to replace the current screen to prevent the user from going back to the splash screen !!!
+      navigation.replace("Onboarding_01");
+    }, 3000)
+    return ()=>{clearTimeout(timer)}
+  }, []);
   return (
     <View
       style={{
@@ -18,12 +26,14 @@ export default function Splash() {
         />
       </View>
 
-      <View style={{ alignItems: "center", justifyContent: "center" ,gap:7}}>
+      <View style={{ alignItems: "center", justifyContent: "center", gap: 7 }}>
         <Image
           style={{ width: 188, height: 186 }}
           source={require("../assets/Isolation_Mode.png")}
         />
-        <Text style={{fontSize:40,fontWeight:"400",color:"white"}}>Comida</Text>
+        <Text style={{ fontSize: 40, fontWeight: "400", color: "white" }}>
+          Comida
+        </Text>
       </View>
 
       <View style={{ position: "absolute", bottom: 0, right: 0 }}>
